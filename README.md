@@ -48,7 +48,7 @@ Shopper photos of four products from [Open Food Facts](https://world.openfoodfac
 - The first version rejected correctly typed Electral and Prolyte text. That was a parser bug, now fixed and covered by tests.
 - Photo reading is weak on coloured, glossy packs, so the app asks you to compare every number with the pack before it decides.
 - On 30 December the live app was also tried on an Android phone: a Prolyte packet image matched after its numbers were confirmed, and the app still opened and read it in airplane mode.
-- No user study yet.
+- The only user test is the five-person pilot above; no controlled study.
 
 ## Why this matters
 
@@ -74,6 +74,18 @@ Published values for 11 products, typed in and run through the checker with `nod
 | Pedialyte Sport powder (US) | does not match | does not match | pass | [Abbott](https://www.abbottnutrition.com/our-products/pedialyte-sport-powder), 1 packet in 473 ml |
 | Powerade (Australia) | does not match | does not match | pass | [Coca-Cola](https://www.coca-cola.com/au/en/brands/powerade/products/powerade), no chloride listed |
 | Powerade Zero Sugar (Australia) | does not match | does not match | pass | [Coca-Cola](https://www.coca-cola.com/au/en/brands/powerade/products/powerade-zero), no chloride listed |
+
+## Pilot usability test (n = 5)
+
+A small, informal test of the app by five people, reported on 31 December 2026. Times are the testers' own rough estimates. There was no comparison without the app, so this does not show that the app improves anyone's choice. Comments are shortened.
+
+| Tester | Did the verdict make sense? | What confused them | Time | What they asked for |
+|---|---|---|---|---|
+| Adult, Pune | Yes | Small text on mobile; hard to find the Hindi/Marathi switch and the checks | 30–40 s | A large verdict badge and the numbers in Marathi/Hindi to show at the shop |
+| College student, Android | Yes | Sample picker and checkboxes cramped on a small screen; no crashes | 15–20 s | A button to copy or share the verdict |
+| Young parent, iPhone | Mostly yes | Unsure whether the label rules applied to the whole table or one row | about 25 s | A note on age and hydration pointing to the packet and a pharmacist or doctor |
+| Pharmacist's point of view | Yes as a quick check, though real labels vary | People may not know mg from mmol/L and misread why a product fails | 20–30 s | A one-line unit explanation and a reminder to check the printed declaration |
+| First-time user, prefers Marathi/Hindi | Yes | Took a couple of taps to notice the language switch | about 35 s | A larger language switch that stays pinned |
 
 ## Limits
 
