@@ -20,3 +20,7 @@ test('a header that mentions concentrations picks the mmol boxes', () => {
   const t = '21.80 g of Electral in 1 Litre of water supplies electrolytes in the following concentrations';
   assert.equal(suggest(t, parseLabel(t)).type, 'litre');
 });
+const S = { nacl: '0.52', kcl: '0.3', citrateSalt: '0.58', glucose: '2.7' };
+test('a 200 ml sachet of the WHO formula matches', () => assert.equal(v('grams200', S, true), 'matches'));
+test('a small sachet entered as 1 litre gives no verdict', () => assert.equal(v('grams', S, true), 'cannot_tell'));
+test('a 1 litre sachet entered as 200 ml gives no verdict', () => assert.equal(v('grams200', G, true), 'cannot_tell'));

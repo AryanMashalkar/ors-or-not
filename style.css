@@ -214,3 +214,11 @@ body[data-screen=text] #read-h{max-width:62%}
 #nums select,#boxes input{font:inherit;width:100%;padding:.5rem;border:2px solid var(--line);border-radius:.6rem;background:#fbfdfd;color:var(--ink)}
 #boxes label{display:grid;grid-template-columns:1fr 7rem;align-items:center;gap:.5rem;margin:.45rem 0}
 .confirm{display:flex;gap:.6rem;align-items:flex-start;margin:.6rem 0}
+
+#more summary{cursor:pointer;padding:.7rem 0;font-weight:620}
+#sugar{margin:.6rem 0}
+#sugar p{margin:.15rem 0}
+.spoons{font-size:1.25rem;line-height:1.4;overflow-wrap:anywhere}
+#card{width:100%;max-width:100%;height:100%;max-height:100%;border:0;padding:1.5rem;background:#fff;color:#000;text-align:center}
+#card[open]{display:flex;flex-direction:column;justify-content:center}
+#card-text{font-size:2.1rem;font-weight:700;line-height:1.3}

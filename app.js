@@ -4,6 +4,7 @@ import { createFigure } from './body.js';
 
 const T = {
   en: {
+    kGrams200: 'Small sachet, mixed in 200 ml', more: 'Type or see the label text', shop: 'Show the shopkeeper', close: 'Close', card: 'Please give me WHO-formula ORS (Oral Rehydration Salts I.P.), not an electrolyte drink.', sugarPack: 'Sugar in 1 litre of this: about {n} teaspoons', sugarWho: 'WHO ORS has about 3 teaspoons of glucose in 1 litre',
     nums: 'Confirm the numbers on the packet', kGrams: 'Sachet in grams, mixed in 1 litre', kLitre: 'Table in mmol per litre', kDrink: 'Drink, per 100 ml', confirm: 'I compared every number with the packet, and it lists no other sugar, juice or salt.', checkNums: 'Check these numbers',
     type: 'Type the label text', back: 'Back', readTitle: 'Check the label text', again: 'Check another label', editText: 'Change the text',
     figure: 'The figure is a picture only. It does not measure anyone\'s health.', sample: 'Sample', langs: 'Language',
@@ -27,6 +28,7 @@ const T = {
     parts: { sodium: 'Sodium', glucose: 'Glucose', potassium: 'Potassium', citrate: 'Citrate', chloride: 'Chloride' },
   },
   hi: {
+    kGrams200: 'छोटा पाउच, 200 ml पानी में', more: 'लेबल का पाठ देखें या टाइप करें', shop: 'दुकानदार को दिखाएँ', close: 'बंद करें', card: 'कृपया मुझे WHO फ़ॉर्मूला वाला ORS (ओरल रिहाइड्रेशन सॉल्ट्स I.P.) दीजिए, इलेक्ट्रोलाइट ड्रिंक नहीं।', sugarPack: 'इसके 1 लीटर में चीनी: लगभग {n} चम्मच', sugarWho: 'WHO ORS के 1 लीटर में लगभग 3 चम्मच ग्लूकोज़ होता है',
     nums: 'पैकेट पर लिखी संख्याएँ जाँचें', kGrams: 'पाउच, ग्राम में, 1 लीटर पानी में', kLitre: 'तालिका, mmol प्रति लीटर', kDrink: 'पेय, प्रति 100 ml', confirm: 'मैंने हर संख्या पैकेट से मिला ली है, और उस पर कोई और चीनी, जूस या नमक नहीं लिखा है।', checkNums: 'इन संख्याओं को जाँचें',
     type: 'लेबल का पाठ टाइप करें', back: 'वापस', readTitle: 'लेबल का पाठ जाँचें', again: 'दूसरा लेबल जाँचें', editText: 'पाठ बदलें',
     figure: 'यह आकृति सिर्फ़ एक चित्र है। यह किसी की सेहत नहीं मापती।', sample: 'नमूना', langs: 'भाषा',
@@ -50,6 +52,7 @@ const T = {
     parts: { sodium: 'सोडियम', glucose: 'ग्लूकोज़', potassium: 'पोटैशियम', citrate: 'साइट्रेट', chloride: 'क्लोराइड' },
   },
   mr: {
+    kGrams200: 'लहान पुडी, 200 ml पाण्यात', more: 'लेबलचा मजकूर पहा किंवा टाइप करा', shop: 'दुकानदाराला दाखवा', close: 'बंद करा', card: 'कृपया मला WHO फॉर्म्युला असलेले ORS (ओरल रिहायड्रेशन सॉल्ट्स I.P.) द्या, इलेक्ट्रोलाइट ड्रिंक नको.', sugarPack: 'याच्या 1 लिटरमध्ये साखर: सुमारे {n} चमचे', sugarWho: 'WHO ORS च्या 1 लिटरमध्ये सुमारे 3 चमचे ग्लुकोज असते',
     nums: 'पाकिटावरील आकडे तपासा', kGrams: 'पुडी, ग्रॅममध्ये, 1 लिटर पाण्यात', kLitre: 'तक्ता, mmol प्रति लिटर', kDrink: 'पेय, प्रति 100 ml', confirm: 'मी प्रत्येक आकडा पाकिटाशी ताडून पाहिला आहे, आणि त्यावर दुसरी साखर, रस किंवा मीठ लिहिलेले नाही.', checkNums: 'हे आकडे तपासा',
     type: 'लेबलचा मजकूर टाइप करा', back: 'मागे', readTitle: 'लेबलचा मजकूर तपासा', again: 'दुसरे लेबल तपासा', editText: 'मजकूर बदला',
     figure: 'ही आकृती फक्त एक चित्र आहे. ती कोणाचेही आरोग्य मोजत नाही.', sample: 'नमुना', langs: 'भाषा',
@@ -228,6 +231,10 @@ function render() {
   $('message').textContent = message(result, lang);
   $('todo').textContent = t.do[result.verdict];
   $('speak').hidden = !voice();
+  $('shop').hidden = result.verdict === 'matches';
+  $('card-text').textContent = t.card;
+  $('card-say').hidden = !voice();
+  drawSugar(t);
   $('reasons').replaceChildren(...(result.reasons.length ? result.reasons.map(ownLimit) : [t.none]).map((r) => el('li', r)));
   $('values').replaceChildren(...Object.entries(RANGES).map(([part, range]) => {
     const v = result.perLitre[part];
@@ -257,7 +264,7 @@ function drawBoxes(values) {
   const old = values ?? Object.fromEntries([...$('boxes').querySelectorAll('input')].map((i) => [i.name, i.value]));
   $('boxes').replaceChildren(...FIELDS[type].map((key) => {
     const label = el('label');
-    const unit = type === 'litre' ? 'mmol/L' : type === 'grams' || key === 'sugar' ? 'g' : 'mg';
+    const unit = type === 'litre' ? 'mmol/L' : type.startsWith('grams') || key === 'sugar' ? 'g' : 'mg';
     const name = key === 'sugar' ? t.sugar : type === 'litre' && key === 'glucose' ? NAMES.glucose : NAMES[key] ?? t.parts[key];
     const input = Object.assign(document.createElement('input'), { name: key, inputMode: 'decimal', autocomplete: 'off', value: old[key] ?? '' });
     input.addEventListener('input', () => { typed = true; $('confirmed').checked = false; });
@@ -278,6 +285,19 @@ function showNumbers() {
   finish(JSON.stringify([values, result.verdict]));
 }
 
+// Sugar per litre as 4 g teaspoons, only when the sugar is known.
+function drawSugar(t) {
+  const said = result.reasons.map((r) => r.match(SUGAR)).find(Boolean);
+  const mmol = [result.perLitre.glucose].flat()[0];
+  const grams = said ? Number(said[1]) : mmol ? (mmol * 180.16) / 1000 : 0;
+  const n = Math.round(grams / 4);
+  $('sugar').hidden = n < 1;
+  if (n < 1) return;
+  $('sugar-pack').textContent = t.sugarPack.replace('{n}', n);
+  $('spoons-pack').textContent = '🥄'.repeat(Math.min(n, 60));
+  $('sugar-who').textContent = t.sugarWho;
+}
+
 function clearResult() {
   result = null;
   delete document.body.dataset.verdict;
@@ -291,6 +311,7 @@ function reset() {
   pending = null;
   status = '';
   read = {};
+  $('more').open = true;
   $('confirmed').checked = false;
   $('boxes').replaceChildren();
   clearResult();
@@ -368,6 +389,7 @@ async function readPhoto(input) {
       $('text').value = text;
       setStatus('read');
       fillBoxes(text);
+      $('more').open = false;
     }
   } catch (e) {
     console.warn(e);
@@ -421,6 +443,14 @@ $('langs').addEventListener('click', (e) => {
 $('speak').addEventListener('click', () => {
   const t = T[lang];
   const u = new SpeechSynthesisUtterance([t.words[result.verdict], message(result, lang), t.do[result.verdict], t.urgent, t.medical].join('. '));
+  u.lang = VOICE_LANG[lang];
+  u.voice = voice();
+  speech.cancel();
+  speech.speak(u);
+});
+$('shop').addEventListener('click', () => $('card').showModal());
+$('card-say').addEventListener('click', () => {
+  const u = new SpeechSynthesisUtterance(T[lang].card);
   u.lang = VOICE_LANG[lang];
   u.voice = voice();
   speech.cancel();

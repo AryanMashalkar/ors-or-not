@@ -70,14 +70,16 @@
 <button type="button" id="use" class="btn" data-t="use" hidden></button>
 <fieldset id="nums">
 <legend data-t="nums"></legend>
-<select id="kind"><option value="grams" data-t="kGrams"></option><option value="litre" data-t="kLitre"></option><option value="drink" data-t="kDrink"></option></select>
+<select id="kind"><option value="grams" data-t="kGrams"></option><option value="grams200" data-t="kGrams200"></option><option value="litre" data-t="kLitre"></option><option value="drink" data-t="kDrink"></option></select>
 <div id="boxes"></div>
 <label class="confirm"><input type="checkbox" id="confirmed"> <span data-t="confirm"></span></label>
 <button type="button" id="checkNums" class="btn primary" data-t="checkNums"></button>
 </fieldset>
+<details id="more" open><summary data-t="more"></summary>
 <label for="text" data-t="edit" class="field-label"></label>
 <textarea id="text" rows="9" spellcheck="false" autocomplete="off"></textarea>
 <button type="button" id="check" class="btn" data-t="check"></button>
+</details>
 </div>
 </section>
 
@@ -89,6 +91,9 @@
 <div class="sheet">
 <p id="message" class="lede"></p>
 <button type="button" id="speak" class="btn" hidden><svg aria-hidden="true"><use href="#i-speak"/></svg><span data-t="speak"></span></button>
+<div id="sugar" hidden><p id="sugar-pack"></p><p class="spoons" id="spoons-pack" aria-hidden="true"></p><p id="sugar-who"></p><p class="spoons" id="spoons-who" aria-hidden="true">🥄🥄🥄</p></div>
+<button type="button" id="shop" class="btn" data-t="shop" hidden></button>
+<dialog id="card"><p id="card-text"></p><button type="button" id="card-say" class="btn primary" data-t="speak"></button><form method="dialog"><button class="btn" data-t="close"></button></form></dialog>
 <div class="todo">
 <h3 data-t="todo"></h3>
 <p id="todo"></p>

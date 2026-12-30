@@ -47,6 +47,7 @@ Shopper photos of four products from [Open Food Facts](https://world.openfoodfac
 - Before cropping, none of 12 full photos got a verdict; all said `cannot_tell`.
 - The first version rejected correctly typed Electral and Prolyte text. That was a parser bug, now fixed and covered by tests.
 - Photo reading is weak on coloured, glossy packs, so the app asks you to compare every number with the pack before it decides.
+- On 30 December the live app was also tried on an Android phone: a Prolyte packet image matched after its numbers were confirmed, and the app still opened and read it in airplane mode.
 - No user study yet.
 
 ## Limits
