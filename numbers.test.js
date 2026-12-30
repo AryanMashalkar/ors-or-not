@@ -14,3 +14,9 @@ test('camera reading g as 9 suggests only what kept its decimal point', () => {
   const t = 'Sodium Chloride IP 2.609\nPotassium Chiorice IP 1.509\nSodium Citrate IP 2900\nDextrose Anhydrous IP 13509';
   assert.deepEqual(suggest(t, parseLabel(t)).values, { nacl: 2.6, kcl: 1.5 }); // a lost decimal point is never guessed
 });
+test('mmol numbers typed into gram boxes give no verdict', () => assert.equal(v('grams', { nacl: '75', kcl: '20', citrateSalt: '10', glucose: '75' }, true), 'cannot_tell'));
+test('gram numbers typed into mmol boxes give no verdict', () => assert.equal(v('litre', { sodium: '2.6', potassium: '1.5', chloride: '2', citrate: '2.9', glucose: '13.5' }, true), 'cannot_tell'));
+test('a header that mentions concentrations picks the mmol boxes', () => {
+  const t = '21.80 g of Electral in 1 Litre of water supplies electrolytes in the following concentrations';
+  assert.equal(suggest(t, parseLabel(t)).type, 'litre');
+});
