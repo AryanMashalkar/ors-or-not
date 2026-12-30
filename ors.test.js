@@ -251,3 +251,11 @@ test('per-litre table that disagrees with the sachet grams is not approved', () 
   const t = 'Each 4.2 g sachet contains\nSodium Chloride 0.52 g\nPotassium Chloride 0.3 g\nSodium Citrate 0.58 g\nDextrose Anhydrous 2.7 g\nConcentration in mmol/litre\nSodium 75\nPotassium 20\nChloride 65\nCitrate 10\nDextrose 75';
   assert.notEqual(check(parseLabel(t)).verdict, 'matches');
 });
+
+test("a mentor's typed label: comma before dihydrate, older WHO formula", () => {
+  const text = 'Sodium chloride 3.5g\nPotassium chloride 1.5g\nTrisodium Citrate, dihydrate 2.9g\nGlucose Anhydrous 20.0g';
+  assert.equal(parseLabel(text).amounts.citrateSalt.v, 2.9);
+  const r = check(parseLabel(`Dissolve in 1 litre of water\n${text}`));
+  assert.equal(r.verdict, 'does_not_match');
+  assert.match(r.reasons.join(), /older WHO standard formula/);
+});

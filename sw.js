@@ -1,5 +1,5 @@
 // Cache-first, so the app works offline. Bump VERSION whenever any listed file changes.
-const VERSION = 'ors-or-not-v3-shop5';
+const VERSION = 'ors-or-not-v3-shop6';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json', 'index.js', 'check.js', 'parse.js', 'layout.js', 'numbers.js', 'text.js', 'body.js', 'icon.svg',
   'fonts/anek-latin.woff2', 'fonts/anek-devanagari.woff2',
   'vendor/tesseract.min.js', 'vendor/worker.min.js', 'vendor/tesseract-core-simd-lstm.wasm.js', 'vendor/eng.traineddata.gz'];

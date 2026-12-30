@@ -150,6 +150,14 @@ export function check(values) {
     reasons.push(`Total of the listed substances is ${show(sum)} mmol/L; WHO range is ${TOTAL.join('-')}.`);
   } else totalOk = complete && sum[0] >= TOTAL[0] && sum[1] <= TOTAL[1];
 
+  // The pre-2002 WHO standard formula sits on the limits, so name it instead of saying "too close".
+  const older = { sodium: 90, potassium: 20, chloride: 80, citrate: 10, glucose: 111 };
+  if (complete && !extraSugar && !otherSalts && PARTS.every((p) => perLitre[p].every((v) => Math.abs(v - older[p]) <= 1))) {
+    failed = true;
+    reasons.length = 0;
+    reasons.push('This is the older WHO standard formula (about 311 mOsm/L). WHO now recommends the reduced-osmolarity formula (245 mOsm/L).');
+  }
+
   if (doubtful || lostDecimal || disagrees) return result('cannot_tell');
   if (failed) return result('does_not_match');
   if (extraSugar) reasons.push('Sugar other than glucose, or of unstated type, is listed.');

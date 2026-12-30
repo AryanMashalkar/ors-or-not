@@ -244,6 +244,14 @@ function render() {
     row.append(el('th', t.parts[part]), cell, el('td', range ?? t.atLeast));
     return row;
   }));
+  const all = Object.keys(RANGES).map((part) => result.perLitre[part]);
+  if (all.every((v) => v !== undefined)) { // total osmolarity, only when nothing is missing
+    const sum = [0, 1].map((i) => all.reduce((s, v) => s + [v].flat().at(i && -1), 0));
+    const row = document.createElement('tr');
+    const total = [...new Set(sum.map((v) => Math.round(v)))].join('-');
+    row.append(el('th', `${t.total} (mOsm/L)`), el('td', total), el('td', '200-310'));
+    $('values').append(row);
+  }
   const sugar = result.reasons.map((r) => r.match(SUGAR)).find(Boolean);
   if (sugar) {
     const row = document.createElement('tr');

@@ -153,7 +153,7 @@ function findBasis(text, notes, massAmounts, litreTable) {
     const [ml] = found;
     if (ml > 0) return ml;
   }
-  notes.push(found.size > 1 || columns ? 'The label gives more than one volume basis.' : 'No readable volume basis was found.');
+  notes.push(found.size > 1 || columns ? 'The label gives more than one volume basis.' : 'No readable volume basis was found. Add the line from the pack, for example "dissolve in 1 litre of water".');
   return null;
 }
 
@@ -167,6 +167,8 @@ export function parseLabel(text) {
     .replace(/\|[ \t]*\d+(?:\.\d+)?[ \t]*%\*?[ \t]*(?=\||$)/gm, '')
     .replace(/(?<=[a-z)])[ \t]*\|[ \t]*(?=\d)/g, ' ')
     .replace(/\b(\d),(000\s*ml)\b/g, '$1$2')
+    // "Trisodium citrate, dihydrate": the comma must not split the name from its amount.
+    .replace(/\b(citrate|chloride|glucose|dextrose)\s*,\s*(?=(?:dihydrate|anhydrous|monohydrate)\b)/g, '$1 ')
     // "9 g 18%": drop the daily-value column.
     .replace(/(\d\s*(?:mg|g|mmol|meq)\b)\s*\(?\s*\d+(?:\.\d+)?\s*%(?:\s*(?:rda|dv)\b)?\*?\s*\)?/g, '$1')
     // "sugar (g) 9.0" -> "sugar 9.0 g"
