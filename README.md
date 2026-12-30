@@ -50,6 +50,31 @@ Shopper photos of four products from [Open Food Facts](https://world.openfoodfac
 - On 30 December the live app was also tried on an Android phone: a Prolyte packet image matched after its numbers were confirmed, and the app still opened and read it in airplane mode.
 - No user study yet.
 
+## Why this matters
+
+- Diarrhoea is the third leading cause of death in children aged 1 to 59 months and kills about 443,832 children under 5 each year ([WHO fact sheet, 7 March 2024](https://www.who.int/news-room/fact-sheets/detail/Diarrhoeal-Disease)).
+- ORS may prevent about 93% of diarrhoea deaths in young children, an estimate from a systematic review ([Munos et al., 2010](https://doi.org/10.1093/ije/dyq025)).
+- Reduced-osmolarity ORS led to less need for intravenous fluids than the older standard formula in children with acute diarrhoea ([Hahn et al., Cochrane review](https://doi.org/10.1002/14651858.CD002847)).
+- In October 2025, India's food regulator restricted the use of "ORS" on food and drink labels that do not follow the WHO formula ([SCC Online](https://www.scconline.com/blog/post/2025/10/17/fssai-bans-use-of-ors-in-food-product-labelling/)).
+
+## Automated label benchmark (not a user study)
+
+Published values for 11 products, typed in and run through the checker with `node benchmark.js`. It tests the arithmetic and unit handling, not photo reading or real-world accuracy. Expected results follow from the same WHO ranges and the app's own sugar limit, so this is not an independent medical check. Values were collected on 30 December 2026 and recipes can change.
+
+| Product | Expected | App | Result | Source |
+|---|---|---|---|---|
+| Electral ORS, 21.8 g | matches | matches | pass | [pack photo](https://world.openfoodfacts.org/product/8902346012353) |
+| Electral ORS, 4.4 g | matches | matches | pass | [1mg](https://www.1mg.com/otc/electral-powder-4.40gm-each-assorted-otc1105785) |
+| Prolyte ORS, 21 g | matches | matches | pass | [pack photo](https://world.openfoodfacts.org/product/8901117250352) |
+| Oralyte ORS, 21 g | matches | matches | pass | [pack photo](https://world.openfoodfacts.org/product/8904250603962) |
+| UNICEF ORS, 200 ml sachet | matches | matches | pass | [UNICEF Supply](https://supply.unicef.org/s1561145.html) |
+| ORSL Plus Orange drink | does not match | does not match | pass | [pack photo](https://world.openfoodfacts.org/product/8901012350041) |
+| Pedialyte (US) | does not match | does not match | pass | [Abbott](https://www.abbottnutrition.com/our-products/pedialyte-electrolyte-water-drink), per 1 L |
+| Pedialyte Sport liquid (US) | does not match | does not match | pass | [Abbott](https://www.abbottnutrition.com/our-products/pedialyte-sport-liquid), per 1 L |
+| Pedialyte Sport powder (US) | does not match | does not match | pass | [Abbott](https://www.abbottnutrition.com/our-products/pedialyte-sport-powder), 1 packet in 473 ml |
+| Powerade (Australia) | does not match | does not match | pass | [Coca-Cola](https://www.coca-cola.com/au/en/brands/powerade/products/powerade), no chloride listed |
+| Powerade Zero Sugar (Australia) | does not match | does not match | pass | [Coca-Cola](https://www.coca-cola.com/au/en/brands/powerade/products/powerade-zero), no chloride listed |
+
 ## Limits
 
 - Not medical advice. A match says nothing about a person's condition, the pack's contents, or how it was prepared.
