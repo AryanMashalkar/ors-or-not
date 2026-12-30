@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self'">
+<meta name="theme-color" content="#0f2c52">
+<meta name="description" content="ORS or Not? checks an ORS label against the WHO formula, on your phone, offline.">
+<title>ORS or Not?</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="scan">
+<svg class="defs" aria-hidden="true" focusable="false">
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10H4z"/><circle cx="12" cy="13.2" r="3.4"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.5V4.5M7.5 9 12 4.5 16.5 9M4.5 15v4.5h15V15"/></symbol>
+<symbol id="i-type" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="1.5"/><path d="M6.5 10h1M10 10h1M13.5 10h1M17 10h.5M7 14h10"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+<symbol id="i-speak" viewBox="0 0 24 24"><path d="M4.5 9.5h3.5L13 5.5v13l-5-4H4.5z"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-4h-11v11h4"/></symbol>
+<symbol id="i-matches" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-does_not_match" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="i-cannot_tell" viewBox="0 0 24 24"><path d="M8.8 9.2a3.3 3.3 0 1 1 4.6 3c-.9.4-1.4 1.1-1.4 2v.8"/><circle cx="12" cy="18.6" r=".6"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M5.5 12a6.5 6.5 0 1 0 2-4.7M5 4.5v3.5h3.5"/></symbol>
+</svg>
+
+<div id="stage" aria-hidden="true">
+<canvas id="figure"></canvas>
+<svg class="ticks" viewBox="0 0 12 200" preserveAspectRatio="none"><path d="M0 10h12M4 30h8M4 50h8M4 70h8M0 90h12M4 110h8M4 130h8M4 150h8M0 170h12M4 190h8"/></svg>
+</div>
+
+<header class="bar">
+<button type="button" id="back" class="back" hidden><svg aria-hidden="true"><use href="#i-back"/></svg><span data-t="back"></span></button>
+<a class="mark" href="./">ORS or Not?</a>
+<div id="langs" role="group" aria-label="Language">
+<button type="button" data-lang="en">EN</button>
+<button type="button" data-lang="hi" lang="hi">हिन्दी</button>
+<button type="button" data-lang="mr" lang="mr">मराठी</button>
+</div>
+</header>
+
+<main>
+<section class="screen" id="scan" aria-labelledby="scan-h">
+<div class="over">
+<h1 id="scan-h" tabindex="-1">ORS or&nbsp;Not?</h1>
+</div>
+<div class="sheet">
+<p data-t="intro" class="lede"></p>
+<label class="btn primary"><svg aria-hidden="true"><use href="#i-camera"/></svg><span data-t="take"></span><input id="camera" type="file" accept="image/*" capture="environment"></label>
+<div class="pair">
+<label class="btn"><svg aria-hidden="true"><use href="#i-upload"/></svg><span data-t="upload"></span><input id="file" type="file" accept="image/*"></label>
+<button type="button" id="type" class="btn"><svg aria-hidden="true"><use href="#i-type"/></svg><span data-t="type"></span></button>
+</div>
+<p data-t="privacy" class="small"></p>
+<h2 data-t="samples"></h2>
+<div id="samples"></div>
+<p data-t="medical" class="small"></p>
+</div>
+</section>
+
+<section class="screen" id="read" aria-labelledby="read-h" hidden>
+<div class="over">
+<h2 id="read-h" tabindex="-1" data-t="readTitle"></h2>
+</div>
+<div class="sheet">
+<figure class="photo" id="photo-frame" hidden><img id="photo" alt=""><span class="beam" aria-hidden="true"></span></figure>
+<p id="status" role="status"></p>
+<button type="button" id="use" class="btn" data-t="use" hidden></button>
+<fieldset id="nums">
+<legend data-t="nums"></legend>
+<select id="kind"><option value="grams" data-t="kGrams"></option><option value="litre" data-t="kLitre"></option><option value="drink" data-t="kDrink"></option></select>
+<div id="boxes"></div>
+<label class="confirm"><input type="checkbox" id="confirmed"> <span data-t="confirm"></span></label>
+<button type="button" id="checkNums" class="btn primary" data-t="checkNums"></button>
+</fieldset>
+<label for="text" data-t="edit" class="field-label"></label>
+<textarea id="text" rows="9" spellcheck="false" autocomplete="off"></textarea>
+<button type="button" id="check" class="btn" data-t="check"></button>
+</div>
+</section>
+
+<section class="screen" id="result" tabindex="-1" aria-labelledby="word" hidden>
+<div class="over">
+<div id="verdict"><svg id="icon" aria-hidden="true"><use href="#i-matches"/></svg><h2 id="word"></h2></div>
+<p data-t="figure" class="figure-note"></p>
+</div>
+<div class="sheet">
+<p id="message" class="lede"></p>
+<button type="button" id="speak" class="btn" hidden><svg aria-hidden="true"><use href="#i-speak"/></svg><span data-t="speak"></span></button>
+<div class="todo">
+<h3 data-t="todo"></h3>
+<p id="todo"></p>
+</div>
+<p data-t="urgent" class="urgent"></p>
+<h3 data-t="values"></h3>
+<table class="values"><thead><tr><th data-t="part"></th><th data-t="label"></th><th data-t="who"></th></tr></thead><tbody id="values"></tbody></table>
+<h3 data-t="reasons"></h3>
+<ul id="reasons" lang="en"></ul>
+<div id="complaint" hidden>
+<h3><label for="draft" data-t="complaint"></label></h3>
+<textarea id="draft" rows="12" lang="en"></textarea>
+<button type="button" id="copy" class="btn"><svg aria-hidden="true"><use href="#i-copy"/></svg><span data-t="copy"></span></button>
+<p id="copied" role="status"></p>
+</div>
+<div class="pair next">
+<button type="button" id="edit" class="btn" data-t="editText"></button>
+<button type="button" id="again" class="btn primary"><svg aria-hidden="true"><use href="#i-redo"/></svg><span data-t="again"></span></button>
+</div>
+<p data-t="medical" class="small"></p>
+</div>
+</section>
+</main>
+<script src="vendor/tesseract.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
